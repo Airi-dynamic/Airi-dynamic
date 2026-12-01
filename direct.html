@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Airi 的博客</title>
+    <style>
+      :root {
+        color-scheme: dark light;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+      }
+      main {
+        box-sizing: border-box;
+        max-width: 32rem;
+        margin: 12vh auto;
+        padding: 1.25rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+      }
+      nav a {
+        padding-block: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Airi 的博客</h1>
+      <p id="status" role="status" hidden>正在检查国内线路…</p>
+      <nav aria-label="博客入口">
+        <a id="direct" href="https://cn.airi-dynamic.top:50715/">国内直连</a>
+        <a id="fallback" href="https://www.airi-dynamic.top/">GitHub Pages</a>
+      </nav>
+    </main>
+    <script>
+      (async () => {
+        const direct = document.getElementById("direct");
+        const fallback = document.getElementById("fallback");
+        const status = document.getElementById("status");
+        for (const link of [direct, fallback]) {
+          const target = new URL(link.href);
+          target.search = location.search;
+          target.hash = location.hash;
+          link.href = target.href;
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 2200);
+        let entry = fallback;
+        status.hidden = false;
+        try {
+          const response = await fetch(new URL("/__mirror_health", direct.href), {
+            cache: "no-store",
+            redirect: "error",
+            signal: controller.signal,
+          });
+          if (response.ok && (await response.text()) === "airi-blog-direct") entry = direct;
+        } catch {
+          // Keep the public Pages address when the direct route is unreachable.
+        } finally {
+          clearTimeout(timer);
+        }
+        location.replace(entry.href);
+      })();
+    </script>
+  </body>
+</html>
