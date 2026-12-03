@@ -1,0 +1,418 @@
+@font-face {
+  font-family: "Airi Terminal Cells";
+  src: url("data:font/woff2;base64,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") format("woff2");
+  font-display: block;
+}
+
+:is(airi-satcom-trace, .sat-login-instrument) {
+  display: block;
+  width: min(100%, 70ch);
+  margin-block: 0.65em;
+  container: satcom / inline-size;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  --sat-coast: #62a38f;
+  --sat-lake: #467766;
+  --sat-stars: #979986;
+  --sat-signal: #8ee1ed;
+  --sat-predicted: #6399a4;
+  --sat-fix: #f3ce8a;
+  --sat-grid: #203335;
+}
+[data-terminal-theme="blueprint"] :is(airi-satcom-trace, .sat-login-instrument) {
+  --sat-coast: #426957;
+  --sat-lake: #758e80;
+  --sat-stars: #6e7466;
+  --sat-signal: #006673;
+  --sat-fix: #87532b;
+  --sat-grid: #aebdb7;
+  --sat-predicted: #447d88;
+}
+airi-satcom-trace[data-array] {
+  width: min(100%, 118ch);
+}
+.sat-section {
+  min-width: 0;
+  container-type: inline-size;
+}
+.sat-caption {
+  color: var(--sat-fix);
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+.sat-reading,
+.sat-legend,
+.sat-state,
+.sat-peer {
+  margin: 0;
+  font: inherit;
+  color: var(--term-muted);
+  white-space: pre;
+}
+.sat-reading,
+.sat-legend,
+.sat-peer,
+.sat-bands {
+  font-size: 0.86em;
+  line-height: 1.32;
+}
+.sat-reading:empty,
+.sat-legend:empty,
+.sat-map:empty {
+  display: none;
+}
+.sat-legend {
+  white-space: normal;
+}
+.sat-array {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1ch;
+  list-style: none;
+  margin: 0.35em 0 0;
+  padding: 0;
+}
+.sat-station {
+  min-width: 0;
+  container-type: inline-size;
+  font-size: 0.9em;
+}
+.sat-station strong {
+  color: var(--term-fg);
+  white-space: pre;
+}
+.sat-station .sat-reading {
+  font-size: 0.92em;
+}
+.sat-dish {
+  margin: 0;
+  white-space: pre;
+  user-select: none;
+  font:
+    10px/1 "Airi Terminal Cells",
+    monospace;
+  color: var(--sat-fix);
+}
+.sat-station .sat-dish {
+  font-size: min(4.92cqi, 6.2px);
+  color: var(--term-muted);
+}
+.sat-station:is([data-phase="CAL"], [data-phase="SCAN"], [data-phase="ALIGN"]) :is(.sat-state, .sat-dish) {
+  color: var(--sat-fix);
+}
+.sat-station[data-phase="LOCK"] .sat-state {
+  color: var(--sat-signal);
+}
+.sat-station[data-phase="LOCK"] .sat-dish {
+  color: var(--term-fg);
+}
+.sat-positioner {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  column-gap: 2ch;
+}
+.sat-positioner .sat-caption {
+  grid-column: 1 / -1;
+}
+.sat-traces {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  column-gap: 3ch;
+  margin-block-start: 0.8em;
+}
+.sat-side {
+  min-width: 0;
+}
+.sat-side > section + section,
+airi-satcom-trace > section + section {
+  margin-block-start: 0.65em;
+}
+.sat-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2;
+  margin: 0.4em 0 0.3em;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.sat-map[hidden] {
+  display: none;
+}
+.sat-dots {
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font:
+    0.625cqi/1 "Airi Terminal Cells",
+    monospace;
+  white-space: pre;
+  letter-spacing: 0;
+  user-select: none;
+}
+.sat-coast {
+  color: var(--sat-coast);
+  text-shadow: 0.3px 0 currentColor;
+}
+.sat-coordinates {
+  color: var(--sat-lake);
+  opacity: 0.7;
+}
+.sat-longitude {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  font: clamp(8px, 1.7cqi, 10px)/1 var(--term-font);
+  color: var(--term-muted);
+  background: var(--term-bg);
+}
+.sat-key {
+  white-space: pre-wrap;
+  color: var(--sat-predicted);
+  font: 0.8em/1.4 var(--term-font);
+}
+.sat-lake {
+  color: var(--sat-lake);
+}
+.sat-objects {
+  color: var(--sat-stars);
+  text-shadow: 0.45px 0 currentColor;
+}
+.sat-trace,
+.sat-bands {
+  color: var(--sat-signal);
+  text-shadow:
+    0 0.55px currentColor,
+    0.35px 0 currentColor;
+}
+.sat-planned {
+  color: var(--sat-predicted);
+}
+.sat-fixes {
+  color: var(--sat-fix);
+  text-shadow:
+    0 0.55px currentColor,
+    0.35px 0 currentColor;
+}
+.sat-map-label {
+  position: absolute;
+  transform: translate(0.45em, -115%);
+  color: var(--sat-fix);
+  background: var(--term-bg);
+  font: 600 clamp(10px, 2.2cqi, 12px)/1 var(--term-font);
+}
+.sat-map-label[data-left] {
+  transform: translate(calc(-100% - 0.45em), -115%);
+}
+.sat-scope {
+  display: grid;
+  grid-template-columns: 3.5ch minmax(0, 1fr);
+  column-gap: 0.6ch;
+  max-width: 44ch;
+  margin-block: 0.6em 0.15em;
+  color: var(--term-muted);
+  font: 0.77em/1 var(--term-font);
+}
+.sat-level {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+}
+.sat-graticule {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 4;
+  border-left: 1px solid var(--sat-lake);
+  border-bottom: 1px solid var(--sat-lake);
+  background:
+    repeating-linear-gradient(to right, transparent 0 calc(25% - 1px), var(--sat-grid) calc(25% - 1px) 25%),
+    repeating-linear-gradient(to bottom, transparent 0 calc(50% - 1px), var(--sat-grid) calc(50% - 1px) 50%);
+}
+.sat-bands {
+  font-size: 1.25cqi;
+}
+.sat-offsets {
+  grid-column: 2;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.38em;
+}
+.sat-offsets span:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sat-peer[data-state="PROBE"] {
+  color: var(--sat-fix);
+}
+.sat-peer[data-state="ACK"] {
+  color: var(--term-fg);
+}
+.sat-probe-log {
+  max-width: 100%;
+  color: var(--term-muted);
+  font-size: 0.86em;
+}
+@container satcom (width < 640px) {
+  .sat-array {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0.5em;
+  }
+  .sat-station .sat-dish {
+    font-size: min(4.92cqi, 3.25px);
+  }
+  .sat-traces {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sat-side {
+    margin-block-start: 0.6em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em 2ch;
+  }
+  .sat-side > section {
+    flex: 1 1 30ch;
+  }
+  .sat-side > section + section {
+    margin: 0;
+  }
+}
+@container satcom (width < 430px) {
+  .sat-positioner .sat-dish {
+    font-size: min(2.5cqi, 8px);
+  }
+}
+#terminal .term-command-table {
+  width: min(100%, 64ch);
+  grid-template-columns: max-content minmax(0, 1fr);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#terminal .term-line .prompt-mark {
+  margin-inline-end: 0;
+  white-space: pre;
+}
+.sat-login-cmd,
+.sat-login-result,
+.sat-login-line,
+.sat-login-label {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sat-login-cmd {
+  color: var(--term-bright);
+  margin-block: 0.65em 0.12em;
+}
+.sat-login-result {
+  color: #e4c58c;
+}
+[data-terminal-theme="blueprint"] .sat-login-result {
+  color: #77561e;
+}
+.sat-login-line,
+.sat-login-label {
+  color: var(--term-muted);
+}
+.sat-login-instrument {
+  width: min(100%, 57ch);
+  margin-block: 0.25em;
+  --sat-stars: #87aaa3;
+}
+.sat-login-instrument .sat-map {
+  width: min(100%, 57ch, 82vh);
+}
+.sat-login-register,
+.sat-login-values {
+  color: var(--term-fg);
+  font: inherit;
+  margin: 0;
+  white-space: pre-wrap;
+}
+.sat-login-instrument:has(.sat-map) .sat-login-register {
+  min-height: 6lh;
+}
+.sat-login-array {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sat-login-label {
+  display: block;
+  min-height: 1.4em;
+  font-size: 0.9em;
+}
+.sat-login-cells {
+  margin: 0;
+  padding: 0;
+  font:
+    12px/1 "Airi Terminal Cells",
+    monospace;
+  white-space: pre;
+  letter-spacing: 0;
+  user-select: none;
+}
+.sat-login-array .sat-login-cells {
+  font-size: min(20px, 2.85cqi);
+  color: var(--sat-fix);
+}
+.sat-login-values {
+  font-size: 0.9em;
+}
+.sat-login-wave {
+  font-size: min(13px, 2.4cqi);
+  min-height: 8em;
+  color: var(--sat-signal);
+}
+.sat-login-globe {
+  position: relative;
+  width: min(100%, 36ch, 44vh);
+  container-type: inline-size;
+}
+.sat-login-globe .sat-login-cells {
+  font-size: 3.21cqi;
+  min-height: 30em;
+}
+.sat-login-globe + .sat-login-label {
+  min-height: 2.8em;
+}
+.sat-login-land {
+  color: var(--sat-coast);
+}
+.sat-login-contacts,
+.sat-login-beams {
+  position: absolute;
+  inset: 0;
+}
+.sat-login-contacts {
+  color: var(--sat-stars);
+}
+.sat-login-beams {
+  color: var(--sat-fix);
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .sat-login-instrument:has(.sat-map),
+  .sat-login-instrument:has(.sat-login-globe) {
+    width: min(100%, 90ch);
+    display: flex;
+    align-items: center;
+    gap: 2ch;
+  }
+  .sat-login-instrument .sat-map {
+    width: min(55%, 82vh);
+    flex: none;
+  }
+}
+
+/* Keep DOM and text selection in reading order; only the scroll origin moves. */
+.terminal-scroll.sat-login-paper {
+  display: flex;
+  flex-direction: column-reverse;
+  overflow-anchor: none;
+  scroll-behavior: auto;
+}
+.sat-login-paper > .terminal-scroll-inner {
+  flex: none;
+}
