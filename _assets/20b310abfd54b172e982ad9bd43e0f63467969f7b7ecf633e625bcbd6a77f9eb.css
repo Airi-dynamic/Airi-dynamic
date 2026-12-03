@@ -673,7 +673,7 @@ airi-satcom-trace > section + section {
     row-gap: 0.35em;
   }
   .sat-position .sat-login-cells {
-    font-size: min(5cqi, 5px);
+    font-size: min(5cqi, 4.55px);
   }
   .sat-login-values {
     white-space: pre-line;
@@ -699,4 +699,93 @@ airi-satcom-trace > section + section {
   color: var(--plate-dim);
   font-size: clamp(8px, 1.7cqi, 10px);
   transform: translate(-50%, 25%);
+}
+
+.sat-terrain-ink {
+  color: var(--plate-land);
+  opacity: 0.4;
+}
+.sat-limb .sat-land-ink {
+  color: var(--plate-signal);
+  text-shadow: 0.4px 0 currentColor;
+}
+.sat-limb .sat-catalog-ink {
+  opacity: 0.52;
+}
+.sat-limb .sat-track-ink {
+  color: var(--plate-hot);
+}
+.sat-object-plate {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 12ch);
+  aspect-ratio: 96/52;
+}
+.sat-object-plate pre {
+  position: absolute;
+  inset: 0;
+  font-size: 4.1667cqi;
+}
+.sat-plate-caption {
+  display: block;
+  color: var(--plate-dim);
+  font: 0.68em/1.1 var(--term-font);
+  letter-spacing: 0.05em;
+}
+.sat-orbit-strip {
+  grid-template-columns: minmax(0, 1fr) minmax(16ch, 26%);
+}
+.sat-orbit-data {
+  min-width: 0;
+}
+.sat-catalog-ident {
+  margin-bottom: 0.35em;
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  .sat-orbit-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sat-limb {
+    width: 100%;
+  }
+  .sat-orbit-data {
+    display: grid;
+    grid-template-columns: 23% minmax(0, 1fr);
+    align-items: center;
+    gap: 2ch;
+  }
+  .sat-orbit-values {
+    columns: 2;
+    column-gap: 1ch;
+    font-size: 0.78em;
+    white-space: pre;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .sat-orbit-strip {
+    grid-template-columns: min(52%, 64svh) minmax(0, 1fr);
+  }
+  .sat-orbit-data {
+    display: grid;
+    grid-template-columns: minmax(6ch, 10ch) minmax(0, 1fr);
+    align-items: center;
+    gap: 1ch;
+  }
+}
+
+.sat-limb {
+  border-block-end: 1px solid var(--plate-grid);
+}
+.sat-limb .sat-emission,
+.sat-object-plate .sat-emission,
+.sat-limb .sat-orbit-tag[data-primary] {
+  color: #dae0cf;
+}
+[data-terminal-theme="blueprint"] :is(.sat-limb, .sat-object-plate) .sat-emission,
+[data-terminal-theme="blueprint"] .sat-orbit-tag[data-primary] {
+  color: #273b39;
+}
+
+.sat-map[data-held] {
+  opacity: 0.64;
 }
