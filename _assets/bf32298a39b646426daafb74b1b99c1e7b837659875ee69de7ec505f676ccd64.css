@@ -379,13 +379,12 @@ airi-satcom-trace > section + section {
 .sat-key-word {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
-  width: min(100%, 40ch);
+  width: min(100%, 55ch);
   align-items: stretch;
   margin-block: 0.55em;
   border: 1px solid var(--plate-grid);
   color: var(--plate-signal);
 }
-.sat-key-name,
 .sat-key-code {
   display: grid;
   align-content: center;
@@ -393,6 +392,71 @@ airi-satcom-trace > section + section {
   margin: 0;
   min-height: 3.4em;
   white-space: pre;
+}
+.sat-key-token {
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 27ch);
+  margin-block: 0.85em;
+  padding: 0.6em min(1.6ch, 7%);
+  border: 1px solid var(--plate-grid);
+  font-size: 0.8em;
+}
+.sat-key-name {
+  display: block;
+  margin-block-end: 0.55em;
+  color: var(--plate-signal);
+}
+.sat-key-display {
+  position: relative;
+  aspect-ratio: 120 / 28;
+  container-type: inline-size;
+  border: 1px solid var(--plate-grid);
+  background: color-mix(in srgb, var(--term-bg) 95%, var(--sat-blue));
+}
+.sat-key-display pre {
+  position: absolute;
+  inset: 0;
+  font-size: 3.3333cqi;
+}
+.sat-token-rest {
+  color: var(--plate-grid);
+  opacity: 0.68;
+}
+.sat-token-segments {
+  color: var(--sat-blue);
+}
+.sat-token-scale,
+.sat-token-status {
+  color: var(--plate-dim);
+  font-size: 0.85em;
+}
+.sat-token-scale {
+  display: grid;
+  grid-template-columns: 35% 65%;
+  text-align: center;
+  margin-block-start: 0.35em;
+}
+.sat-token-status {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 0.6em;
+}
+.sat-token-status span::before {
+  content: "■";
+  margin-inline-end: 0.55ch;
+  color: var(--sat-blue);
+}
+.sat-token-state::before {
+  opacity: 0.45;
+}
+.sat-key-token:is([data-phase="READ"], [data-phase="VERIFY"], [data-phase="LOCK"]) .sat-token-state::before {
+  opacity: 1;
+  color: var(--sat-pink);
+}
+.sat-key-token[data-phase="FAULT"] .sat-token-state::before {
+  opacity: 1;
+  color: var(--term-red);
 }
 .sat-key-code {
   border-inline-start: 1px solid var(--plate-grid);
@@ -697,19 +761,23 @@ airi-satcom-trace > section + section {
 .sat-object-plate {
   position: relative;
   container-type: inline-size;
-  width: min(100%, 12ch);
-  aspect-ratio: 96/52;
+  width: min(100%, 15ch);
+  aspect-ratio: 144 / 64;
 }
 .sat-object-plate pre {
   position: absolute;
   inset: 0;
-  font-size: 4.1667cqi;
+  font-size: 2.7778cqi;
+}
+.sat-object-plate .sat-land-ink {
+  color: var(--sat-blue);
 }
 .sat-plate-caption {
   display: block;
   color: var(--plate-dim);
   font: 0.68em/1.1 var(--term-font);
   letter-spacing: 0.05em;
+  white-space: pre-line;
 }
 .sat-orbit-strip {
   grid-template-columns: minmax(0, 1fr) minmax(16ch, 26%);
@@ -914,7 +982,7 @@ airi-satcom-trace > section + section {
     align-items: center;
   }
   .sat-object-plate {
-    width: min(100%, 26cqh);
+    width: min(100%, 33cqh);
   }
   .sat-orbit-values {
     font-size: clamp(0.85em, 1.75cqh, 1.15em);
