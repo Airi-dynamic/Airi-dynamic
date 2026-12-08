@@ -689,6 +689,31 @@ airi-satcom-trace > section + section {
 .boot-command-line.sat-session-busy {
   display: none;
 }
+.sat-startup-controls {
+  display: none;
+}
+@media (any-pointer: coarse) {
+  .sat-startup-active .terminal-scroll {
+    touch-action: manipulation;
+  }
+  .sat-startup-controls {
+    display: flex;
+    justify-content: flex-end;
+    padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--term-panel);
+  }
+  .sat-startup-controls button {
+    min-height: 44px;
+    padding-inline: 14px;
+    border: 0;
+    border-inline: 1px solid var(--term-line);
+    color: var(--term-bright);
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+}
 .sat-alternates {
   color: var(--sat-predicted);
   opacity: 0.93;
