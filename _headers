@@ -1,0 +1,14 @@
+/_assets/*
+  Cache-Control: public, max-age=604800, immutable
+
+/content-shards/*
+  Cache-Control: public, max-age=604800, immutable
+
+/toc-ranges/*
+  Cache-Control: public, max-age=604800, immutable
+
+/media-assets/*
+  Cache-Control: public, max-age=604800, immutable
+
+/blog-assets/covers/*
+  Cache-Control: public, max-age=604800, immutable
