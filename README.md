@@ -8,3 +8,6 @@
 
 快毕业了，正在绝赞工作中...这个文档以后再写
 
+个人博客地址：https://www.airi-dynamic.top
+如果网络连接质量差，我的台式机现在还在持续提供服务：https://cn.airi-dynamic.top:50715/
+（一般不会关机？）
