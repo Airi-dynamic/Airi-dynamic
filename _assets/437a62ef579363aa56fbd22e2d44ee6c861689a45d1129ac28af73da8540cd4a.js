@@ -34,14 +34,17 @@
         ad_user_data: "denied",
         ad_personalization: "denied",
       });
-      gtag("js", new Date());
-      gtag("config", id, {
+      // Some Google tags initialize the destination on the "js" command
+      // and ignore a second config. Set the defaults before either can run.
+      gtag("set", {
         ...page,
         cookie_domain: "none",
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
         send_page_view: false,
       });
+      gtag("js", new Date());
+      gtag("config", id);
       const tag = document.createElement("script");
       tag.async = true;
       tag.referrerPolicy = "origin";
@@ -80,17 +83,33 @@
     <button type="button" value="0">拒绝</button>
     <button type="button" value="1">允许</button>`;
 
+  function clearCookies() {
+    const stream = "_ga_" + id.slice(2);
+    // An earlier tag may have used the parent domain. Only clear shared
+    // cookies there while a cookie for this particular stream is visible.
+    const parts = location.hostname.split(".");
+    let scope = "";
+    while (document.cookie.split("; ").some((item) => item.startsWith(stream + "="))) {
+      for (const key of [stream, "_ga"]) document.cookie = key + "=; Max-Age=0; Path=/" + scope;
+      if (parts.length < 2) break;
+      scope = "; Domain=" + parts.join(".");
+      parts.shift();
+    }
+  }
+
   function apply(choice) {
     notice.hidden = choice !== null;
     const allowed = choice === "1";
     toggle.setAttribute("aria-pressed", String(allowed));
     if (!setting) toggle.textContent = allowed ? "关闭访问统计" : "访问统计设置";
-    if (allowed === enabled) return;
+    const wasEnabled = enabled;
     enabled = allowed;
     window[disabled] = !enabled;
-    if (enabled) view();
-    else if (published) {
-      for (const name of ["_ga", "_ga_" + id.slice(2)]) document.cookie = name + "=; Max-Age=0; Path=/";
+    if (enabled && !wasEnabled) view();
+    if (!enabled && published && (wasEnabled || choice === "0")) {
+      try {
+        clearCookies();
+      } catch {}
     }
   }
 
