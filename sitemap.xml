@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://www.airi-dynamic.top/</loc></url>
-  <url><loc>https://www.airi-dynamic.top/blog.html?post=turn-better-a-little</loc></url>
-  <url><loc>https://www.airi-dynamic.top/blog.html?post=life-summary-before-clinic</loc></url>
-  <url><loc>https://www.airi-dynamic.top/blog.html?post=computer-arch-note</loc></url>
-  <url><loc>https://www.airi-dynamic.top/blog.html?post=kurushii</loc></url>
-  <url><loc>https://www.airi-dynamic.top/blog.html?post=first-post</loc></url>
+  <url><loc>https://www.airi-dynamic.top/blog.html?post=turn-better-a-little</loc><image:image><image:loc>https://www.airi-dynamic.top/blog-assets/covers/2919e4c0feab158c3e542597e3fb739f10cc6eaee58f62e7ab8919b87eee9f1f.webp</image:loc></image:image></url>
+  <url><loc>https://www.airi-dynamic.top/blog.html?post=life-summary-before-clinic</loc><image:image><image:loc>https://www.airi-dynamic.top/blog-assets/covers/7f309c0d4687cae37458f2e8cdccb44d0933a63cc0b3d55bced5da3bbd06d2c6.webp</image:loc></image:image></url>
+  <url><loc>https://www.airi-dynamic.top/blog.html?post=computer-arch-note</loc><image:image><image:loc>https://www.airi-dynamic.top/blog-assets/covers/2245fb50d176a46cc43aec3bdd9eae32f5ee65f0f673522ddc611037b38a993b.webp</image:loc></image:image></url>
+  <url><loc>https://www.airi-dynamic.top/blog.html?post=kurushii</loc><image:image><image:loc>https://www.airi-dynamic.top/blog-assets/covers/170d84eec387d432402ef6f49023c87195555a55c71750bad9f7098727187398.webp</image:loc></image:image></url>
+  <url><loc>https://www.airi-dynamic.top/blog.html?post=first-post</loc><image:image><image:loc>https://www.airi-dynamic.top/blog-assets/covers/6344f95ec89cfb0d9d52b73082048f5537027d39582502b009f2c48e80609523.webp</image:loc></image:image></url>
 </urlset>
