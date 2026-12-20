@@ -1,14 +1,12 @@
-// This deferred script is shared by the reader and the permanent article pages.
 (() => {
-  const { id, origins, suffix } = document.currentScript.dataset;
-  const canonical = document.querySelector('link[rel="canonical"]').href;
+  const { id, origins, home } = document.currentScript.dataset;
   const hosts = origins.split(" ");
   const published = hosts.includes(location.origin);
   const preference = "airi-blog-analytics:" + id;
   const disabled = "ga-disable-" + id;
   const referrer = document.referrer && new URL(document.referrer).origin;
   const setting = document.getElementById("blog-analytics-setting");
-  const toggle = document.getElementById("btn-blog-analytics") || document.createElement("button");
+  const toggle = document.getElementById("btn-blog-analytics");
   let enabled = false;
   let loaded = false;
   let current = null;
@@ -19,10 +17,11 @@
 
   function view() {
     if (!published || !enabled) return;
-    const title = current?.querySelector(".docs-blog-post-title");
+    const title = current?.querySelector(".docs-blog-post-title > a");
     const page = {
-      page_title: title?.textContent.trim() || document.querySelector('meta[property="og:title"]').content,
-      page_location: title ? new URL("read/" + title.id + suffix, canonical).href : canonical,
+      page_title:
+        title?.textContent.trim() || document.querySelector('meta[property="og:site_name"]').content,
+      page_location: title ? new URL(title.getAttribute("href"), home).href : home,
       page_referrer: hosts.includes(referrer) ? "" : referrer,
     };
     if (!loaded) {
@@ -76,7 +75,6 @@
       }
       #blog-analytics button:first-of-type { margin-left: auto; }
       #blog-analytics button:is(:hover,:focus-visible) { background: #774760; }
-      footer #btn-blog-analytics { cursor: pointer; background: none; border: 0; padding: 0; font: inherit; color: var(--accent); }
     </style>
     <span>允许 Google Analytics 使用 Cookie 统计浏览量和来源吗？</span>
     <a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN" target="_blank" rel="noreferrer">了解详情</a>
@@ -101,7 +99,6 @@
     notice.hidden = choice !== null;
     const allowed = choice === "1";
     toggle.setAttribute("aria-pressed", String(allowed));
-    if (!setting) toggle.textContent = allowed ? "关闭访问统计" : "访问统计设置";
     const wasEnabled = enabled;
     enabled = allowed;
     window[disabled] = !enabled;
@@ -121,26 +118,21 @@
   }
 
   function start() {
-    if (setting) {
-      setting.hidden = false;
-      // Only count opening an article. Scrolling, outline jumps and changes to
-      // the reader's URL fragment do not constitute additional page views.
-      current = document.querySelector(".docs-blog-post[open]");
-      document.addEventListener(
-        "toggle",
-        ({ target }) => {
-          if (!target.matches(".docs-blog-post")) return;
-          if (target.open && current !== target) {
-            current = target;
-            view();
-          } else if (!target.open && current === target) current = null;
-        },
-        true,
-      );
-    } else {
-      toggle.id = "btn-blog-analytics";
-      document.querySelector("footer").append(toggle);
-    }
+    setting.hidden = false;
+    // Only count opening an article. Scrolling, outline jumps and changes to
+    // the reader's URL fragment do not constitute additional page views.
+    current = document.querySelector(".docs-blog-post[open]");
+    document.addEventListener(
+      "toggle",
+      ({ target }) => {
+        if (!target.matches(".docs-blog-post")) return;
+        if (target.open && current !== target) {
+          current = target;
+          view();
+        } else if (!target.open && current === target) current = null;
+      },
+      true,
+    );
     let choice = null;
     try {
       choice = localStorage.getItem(preference);
@@ -150,13 +142,7 @@
     notice.addEventListener("click", ({ target }) => {
       if (target.matches("button")) choose(target.value);
     });
-    toggle.addEventListener("click", () => {
-      if (enabled || setting) choose(enabled ? "0" : "1");
-      else {
-        notice.hidden = false;
-        notice.querySelector("button").focus();
-      }
-    });
+    toggle.addEventListener("click", () => choose(enabled ? "0" : "1"));
     addEventListener("storage", (event) => {
       if (event.key === preference || event.key === null) apply(event.newValue);
     });
