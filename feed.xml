@@ -2,46 +2,46 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Airi 的博客</title>
-    <link>https://www.airi-dynamic.top/</link>
-    <atom:link href="https://www.airi-dynamic.top/feed.xml" rel="self" type="application/rss+xml"/>
+    <link>https://www.airi-blog.top/</link>
+    <atom:link href="https://www.airi-blog.top/feed.xml" rel="self" type="application/rss+xml"/>
     <language>zh-CN</language>
     <description>Airi 的个人博客，分享计算机硬件与操作系统学习笔记、个人网站和 Airis 博客框架的开发经历，也记录日常生活。</description>
     <item>
       <title>精神状态的暂时好转？</title>
-      <link>https://www.airi-dynamic.top/blog.html?post=turn-better-a-little</link>
-      <guid isPermaLink="true">https://www.airi-dynamic.top/blog.html?post=turn-better-a-little</guid>
+      <link>https://www.airi-blog.top/blog.html?post=turn-better-a-little</link>
+      <guid isPermaLink="true">https://www.airi-blog.top/blog.html?post=turn-better-a-little</guid>
       <pubDate>Sat, 19 Dec 2026 19:08:42 GMT</pubDate>
       <category>调整作息</category>
       <description>因为一些机缘巧合，可能没那么容易马上死</description>
     </item>
     <item>
       <title>去跨性别门诊前准备的人生摘要</title>
-      <link>https://www.airi-dynamic.top/blog.html?post=life-summary-before-clinic</link>
-      <guid isPermaLink="true">https://www.airi-dynamic.top/blog.html?post=life-summary-before-clinic</guid>
+      <link>https://www.airi-blog.top/blog.html?post=life-summary-before-clinic</link>
+      <guid isPermaLink="true">https://www.airi-blog.top/blog.html?post=life-summary-before-clinic</guid>
       <pubDate>Thu, 10 Dec 2026 08:39:33 GMT</pubDate>
       <category>随笔</category>
       <description>关于我全部人生的概述以及忏悔</description>
     </item>
     <item>
       <title>通用计算机硬件前置知识</title>
-      <link>https://www.airi-dynamic.top/blog.html?post=computer-arch-note</link>
-      <guid isPermaLink="true">https://www.airi-dynamic.top/blog.html?post=computer-arch-note</guid>
+      <link>https://www.airi-blog.top/blog.html?post=computer-arch-note</link>
+      <guid isPermaLink="true">https://www.airi-blog.top/blog.html?post=computer-arch-note</guid>
       <pubDate>Thu, 10 Dec 2026 04:11:12 GMT</pubDate>
       <category>技术笔记</category>
       <description>自己写操作系统之前，需要先弄懂哪些硬件？Airi 从 CPU、内存和中断讲到 PCIe、NVMe 与虚拟内存，再以 QEMU 为例，解释 UEFI 和 Limine 如何把控制权交给内核。</description>
     </item>
     <item>
       <title>关于性别...</title>
-      <link>https://www.airi-dynamic.top/blog.html?post=kurushii</link>
-      <guid isPermaLink="true">https://www.airi-dynamic.top/blog.html?post=kurushii</guid>
+      <link>https://www.airi-blog.top/blog.html?post=kurushii</link>
+      <guid isPermaLink="true">https://www.airi-blog.top/blog.html?post=kurushii</guid>
       <pubDate>Wed, 02 Dec 2026 10:40:44 GMT</pubDate>
       <category>随笔</category>
       <description>关于性别认同...</description>
     </item>
     <item>
       <title>第一篇博客？</title>
-      <link>https://www.airi-dynamic.top/blog.html?post=first-post</link>
-      <guid isPermaLink="true">https://www.airi-dynamic.top/blog.html?post=first-post</guid>
+      <link>https://www.airi-blog.top/blog.html?post=first-post</link>
+      <guid isPermaLink="true">https://www.airi-blog.top/blog.html?post=first-post</guid>
       <pubDate>Mon, 30 Nov 2026 10:27:40 GMT</pubDate>
       <category>初始化</category>
       <description>Airi 为什么要自己写博客框架？从阅读数据库源码时遇到的难题说起，记录一套逐行解释代码的文档工具如何变成个人博客。</description>
